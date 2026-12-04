@@ -1,17 +1,17 @@
 using System.Runtime.InteropServices;
-using Shiny.Controls.Camera;
-using Shiny.Maui.Controls.Camera;
+using Shiny.Controls.Analysis;
+using Shiny.Maui.Controls.Analysis;
 using SkiaSharp;
 
 namespace Shiny.FaceIntelligence.Maui;
 
-// Apple: AppleCameraFrame already copied the CVPixelBuffer into a managed BGRA array inside the capture
-// callback, so this is a memcpy into an SKBitmap — no CoreImage/CGImage round-trip needed.
+// Apple: AppleVideoFrame.Bgra hands back a managed, row-packed BGRA copy of the CVPixelBuffer (converting on
+// the GPU first if the capture delivered biplanar YCbCr), so this is a memcpy into an SKBitmap.
 partial class FrameImageConverter
 {
-    public partial SKBitmap? ToUpright(CameraFrame frame, int maxWidth)
+    public partial SKBitmap? ToUpright(VideoFrame frame, int maxWidth)
     {
-        if (frame is not AppleCameraFrame apple)
+        if (frame is not AppleVideoFrame apple)
             return null;
 
         var info = new SKImageInfo(apple.Width, apple.Height, SKColorType.Bgra8888, SKAlphaType.Opaque);

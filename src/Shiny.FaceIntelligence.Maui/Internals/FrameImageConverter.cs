@@ -1,10 +1,11 @@
-using Shiny.Controls.Camera;
+using Shiny.Controls.Analysis;
+using Shiny.Maui.Controls.Analysis;
 using SkiaSharp;
 
 namespace Shiny.FaceIntelligence.Maui;
 
 /// <summary>
-/// Turns a native <see cref="CameraFrame"/> into an <b>upright, mirror-corrected</b> <see cref="SKBitmap"/> —
+/// Turns a native <see cref="VideoFrame"/> into an <b>upright, mirror-corrected</b> <see cref="SKBitmap"/> —
 /// the one coordinate space everything downstream agrees on. <see cref="OverlayBox"/> geometry is normalized
 /// against this same space, so a box drawn from a detection lands where the face appears on the preview with
 /// no further correction (this is what the still-capture path kept getting wrong: the camera's normalized
@@ -23,11 +24,11 @@ sealed partial class FrameImageConverter
     /// <c>null</c> when the frame isn't the platform type this build understands (the caller then skips the
     /// frame rather than throwing on the analysis thread).
     /// </summary>
-    public partial SKBitmap? ToUpright(CameraFrame frame, int maxWidth);
+    public partial SKBitmap? ToUpright(VideoFrame frame, int maxWidth);
 
     /// <summary>
     /// Apply the frame's sensor rotation and front-camera mirror so the scene is upright. Order matters for
-    /// 90/270: <see cref="CameraFrame"/>'s contract (and the camera library's own <c>CoordinateTransform</c>)
+    /// 90/270: <see cref="VideoFrame"/>'s contract (and the camera library's own <c>CoordinateTransform</c>)
     /// is <i>rotate clockwise first, then mirror horizontally in upright space</i>. Mirroring in sensor space
     /// instead turns a rotated front-camera frame upside down. Skia composes the matrix so the last transform
     /// applied is the innermost one, hence Scale is issued before RotateDegrees. Apple frames always arrive

@@ -1,18 +1,18 @@
 #if WINDOWS
 using System.Runtime.InteropServices;
-using Shiny.Controls.Camera;
-using Shiny.Maui.Controls.Camera;
+using Shiny.Controls.Analysis;
+using Shiny.Maui.Controls.Analysis;
 using SkiaSharp;
 
 namespace Shiny.FaceIntelligence.Maui;
 
-// Windows: WindowsCameraFrame already holds a managed BGRA copy of the SoftwareBitmap, so like Apple this is
+// Windows: WindowsVideoFrame already holds a managed BGRA copy of the SoftwareBitmap, so like Apple this is
 // a straight copy into an SKBitmap.
 partial class FrameImageConverter
 {
-    public partial SKBitmap? ToUpright(CameraFrame frame, int maxWidth)
+    public partial SKBitmap? ToUpright(VideoFrame frame, int maxWidth)
     {
-        if (frame is not WindowsCameraFrame windows)
+        if (frame is not WindowsVideoFrame windows)
             return null;
 
         var info = new SKImageInfo(windows.Width, windows.Height, SKColorType.Bgra8888, SKAlphaType.Opaque);

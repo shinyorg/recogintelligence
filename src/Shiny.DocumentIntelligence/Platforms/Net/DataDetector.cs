@@ -1,7 +1,7 @@
 namespace Shiny.DocumentIntelligence;
 
 /// <summary>
-/// No-op <see cref="IDataDetector"/> for platforms without a system data detector (bare net10.0 / Windows).
+/// No-op <see cref="IDataDetector"/> for platforms without a system data detector (bare net11.0 / Windows).
 /// </summary>
 /// <remarks>
 /// Deliberately inert rather than a managed reimplementation: entity detection is pure enrichment, and the

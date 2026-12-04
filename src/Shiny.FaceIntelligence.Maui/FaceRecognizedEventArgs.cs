@@ -12,7 +12,7 @@ namespace Shiny.FaceIntelligence.Maui;
 /// </param>
 /// <param name="Bounds">
 /// Where the face was, normalized (0..1) in upright, mirror-corrected image space — the same space
-/// <see cref="Shiny.Controls.Camera.OverlayBox"/> uses, so it maps directly onto the preview.
+/// <see cref="Shiny.Controls.Analysis.OverlayBox"/> uses, so it maps directly onto the preview.
 /// </param>
 /// <param name="Confidence">The detector's confidence that this region was a face, 0..1.</param>
 public record FaceRecognizedEventArgs(RecognitionResult Result, RectF Bounds, float Confidence)

@@ -1,6 +1,6 @@
 namespace Shiny.DocumentIntelligence;
 
-/// <summary>No-op OCR for platforms without a native text recognizer (bare net10.0, Windows).</summary>
+/// <summary>No-op OCR for platforms without a native text recognizer (bare net11.0, Windows).</summary>
 public class TextRecognizer : ITextRecognizer
 {
     public bool IsSupported => false;

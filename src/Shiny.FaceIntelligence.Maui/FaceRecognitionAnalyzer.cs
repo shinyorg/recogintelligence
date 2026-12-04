@@ -1,6 +1,7 @@
 using System.Windows.Input;
 using Microsoft.Maui.Graphics;
-using Shiny.Controls.Camera;
+using Shiny.Controls.Analysis;
+using Shiny.Maui.Controls.Analysis;
 using SkiaSharp;
 
 namespace Shiny.FaceIntelligence.Maui;
@@ -202,7 +203,7 @@ public class FaceRecognitionAnalyzer : FrameAnalyzer
     }
 
     /// <inheritdoc/>
-    public override async ValueTask<IReadOnlyList<OverlayBox>?> AnalyzeAsync(CameraFrame frame, CancellationToken ct)
+    public override async ValueTask<IReadOnlyList<OverlayBox>?> AnalyzeAsync(VideoFrame frame, CancellationToken ct)
     {
         if (!this.IsEnabled || !accepting)
             return null;

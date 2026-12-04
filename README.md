@@ -14,18 +14,18 @@ On-device intelligence for .NET (MAUI + native), built on the Shiny stack. Two i
 
 | Package | TFM | Role |
 |---|---|---|
-| `Shiny.FaceIntelligence` | `net10.0` | Core: contracts (`IFaceEmbedder`, `IFaceStore`, `IFaceIntelligence`), `FaceIntelligenceManager`, imaging, builder. SkiaSharp only. |
-| `Shiny.FaceIntelligence.Onnx` | `net10.0` | ONNX ArcFace embedder (`UseOnnxEmbedder`) + iOS linker fix. |
-| `Shiny.FaceIntelligence.DocumentDb` | `net10.0` | Provider-agnostic Shiny.DocumentDb store (`UseDocumentDbStore`). |
-| `Shiny.FaceIntelligence.DocumentDb.Sqlite` | `net10.0` | Turnkey sqlite-vec store (`UseSqliteStore`). |
-| `Shiny.DocumentIntelligence` | `net10.0;-android;-ios;-maccatalyst;-macos` | Native document scanner (`IDocumentScanner`, `AddDocumentIntelligence`). |
-| `Sample` (root) | `net10.0-android;net10.0-ios` | MAUI app (Shiny.Maui.Shell MVVM): Recognize / Enroll / People / Scan tabs. |
+| `Shiny.FaceIntelligence` | `net11.0` | Core: contracts (`IFaceEmbedder`, `IFaceStore`, `IFaceIntelligence`), `FaceIntelligenceManager`, imaging, builder. SkiaSharp only. |
+| `Shiny.FaceIntelligence.Onnx` | `net11.0` | ONNX ArcFace embedder (`UseOnnxEmbedder`) + iOS linker fix. |
+| `Shiny.FaceIntelligence.DocumentDb` | `net11.0` | Provider-agnostic Shiny.DocumentDb store (`UseDocumentDbStore`). |
+| `Shiny.FaceIntelligence.DocumentDb.Sqlite` | `net11.0` | Turnkey sqlite-vec store (`UseSqliteStore`). |
+| `Shiny.DocumentIntelligence` | `net11.0;-android;-ios;-maccatalyst;-macos` | Native document scanner (`IDocumentScanner`, `AddDocumentIntelligence`). |
+| `Sample` (root) | `net11.0-android;net11.0-ios` | MAUI app (Shiny.Maui.Shell MVVM): Recognize / Enroll / People / Scan tabs. |
 
 ## Quick start
 
 ```bash
-dotnet build Sample/Sample.csproj -f net10.0-android
-dotnet build Sample/Sample.csproj -f net10.0-ios
+dotnet build Sample/Sample.csproj -f net11.0-android
+dotnet build Sample/Sample.csproj -f net11.0-ios
 ```
 
 Compose the pipeline at startup:
@@ -68,13 +68,13 @@ Brute-force exact search scales roughly linearly with gallery size (`VectorIndex
 
 ## Windows
 
-On a **Windows host** the face and voice MAUI controls also target `net10.0-windows10.0.19041.0`
+On a **Windows host** the face and voice MAUI controls also target `net11.0-windows10.0.19041.0`
 (minimum 10.0.17763.0), and the face camera adapter reads `WindowsCameraFrame`'s BGRA8 buffer through
 the same upright-orientation and max-width pipeline as the other platforms.
 
 ```powershell
 ./Sample/fetch-models.ps1
-dotnet build Sample/Sample.csproj -f net10.0-windows10.0.19041.0
+dotnet build Sample/Sample.csproj -f net11.0-windows10.0.19041.0
 ```
 
 The published NuGet packages are built on macOS and **do not include the Windows target yet** — Windows is

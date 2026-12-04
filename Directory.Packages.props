@@ -5,37 +5,36 @@
     <ItemGroup>
         <!-- Versioning for the packages (version.json) - referenced by every project via Directory.Build.props -->
         <PackageVersion Include="Nerdbank.GitVersioning" Version="3.10.94"/>
-        <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.31.1"/>
-        <PackageVersion Include="SkiaSharp" Version="4.154.0"/>
-        <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14"/>
-        <PackageVersion Include="Shiny.DocumentDb" Version="14.1.0"/>
-        <PackageVersion Include="Shiny.DocumentDb.Sqlite" Version="14.1.0"/>
-        <PackageVersion Include="Shiny.DocumentDb.Sqlite.VectorSupport" Version="14.1.0"/>
+        <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.32.0"/>
+        <PackageVersion Include="SkiaSharp" Version="4.159.0"/>
+        <PackageVersion Include="Shiny.DocumentDb" Version="15.0.0"/>
+        <PackageVersion Include="Shiny.DocumentDb.Sqlite" Version="15.0.0"/>
+        <PackageVersion Include="Shiny.DocumentDb.Sqlite.VectorSupport" Version="15.0.0"/>
         <!-- Security floor: 2.1.11 (pulled by Microsoft.Data.Sqlite) is GHSA-2m69-gcr7-jv3q. -->
-        <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14"/>
+        <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5"/>
         <PackageVersion Include="Xamarin.GooglePlayServices.MLKit.DocumentScanner" Version="116.0.0.4"/>
-        <PackageVersion Include="Xamarin.GooglePlayServices.MLKit.Text.Recognition" Version="119.0.1.9"/>
+        <PackageVersion Include="Xamarin.GooglePlayServices.MLKit.Text.Recognition" Version="119.0.2"/>
         <PackageVersion Include="Xamarin.GooglePlayServices.MLKit.BarcodeScanning" Version="118.3.1.9"/>
     </ItemGroup>
     <ItemGroup>
-        <!-- Test-only: FaceGuide/FaceGuideDrawable compile into the net10.0 face tests. Keep in step with MAUI. -->
-        <PackageVersion Include="Microsoft.Maui.Graphics" Version="10.0.120"/>
-        <PackageVersion Include="Microsoft.Maui.Controls" Version="10.0.120"/>
-        <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.14"/>
-        <PackageVersion Include="Shiny.Maui.Shell" Version="7.0.3"/>
+        <!-- Test-only: FaceGuide/FaceGuideDrawable compile into the net11.0 face tests. Keep in step with MAUI. -->
+        <PackageVersion Include="Microsoft.Maui.Graphics" Version="11.0.10"/>
+        <PackageVersion Include="Microsoft.Maui.Controls" Version="11.0.10"/>
+        <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0"/>
+        <PackageVersion Include="Shiny.Maui.Shell" Version="8.0.1"/>
         <PackageVersion Include="Shiny.Extensions.MauiHosting" Version="5.3.1"/>
         <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
-        <PackageVersion Include="Shiny.Maui.Controls" Version="2.4.0"/>
-        <PackageVersion Include="Shiny.Maui.Controls.Camera" Version="2.4.0"/>
+        <PackageVersion Include="Shiny.Maui.Controls" Version="3.1.0"/>
+        <PackageVersion Include="Shiny.Maui.Controls.Camera" Version="3.1.0"/>
         <!-- Android-only: lifts the transitive 1.8.x ktx so it no longer duplicates FragmentKt (see Sample.csproj) -->
         <PackageVersion Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.9.1"/>
-        <PackageVersion Include="Microsoft.Maui.DevFlow.Agent" Version="0.1.0-preview.13.26526.5"/>
+        <PackageVersion Include="Microsoft.Maui.DevFlow.Agent" Version="0.1.0-preview.16.26575.2"/>
     </ItemGroup>
     <ItemGroup>
-        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14"/>
-        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0"/>
-        <PackageVersion Include="xunit.v3" Version="4.0.2"/>
-        <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1"/>
+        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0"/>
+        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0"/>
+        <PackageVersion Include="xunit.v3" Version="4.0.4"/>
+        <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2"/>
         <PackageVersion Include="BenchmarkDotNet" Version="0.15.8"/>
     </ItemGroup>
 </Project>

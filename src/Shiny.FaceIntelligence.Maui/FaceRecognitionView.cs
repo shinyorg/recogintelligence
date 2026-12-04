@@ -1,5 +1,6 @@
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Graphics;
+using Shiny.Controls.Analysis;
 using Shiny.Controls.Camera;
 using Shiny.Maui.Controls.Camera;
 

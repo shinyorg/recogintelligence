@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <IsPackable>false</IsPackable>
         <!-- xUnit1051: CancellationToken on awaited store calls — not relevant for these tests. -->
         <NoWarn>$(NoWarn);xUnit1051</NoWarn>
@@ -23,7 +23,7 @@
 
     <ItemGroup>
         <!-- Linked .Maui sources that need no Controls/platform: the analyzer (camera base class stubbed in
-             FaceRecognitionContinuityTests.cs — keep that stub in step with Shiny.Maui.Controls.Camera), the
+             FaceRecognitionContinuityTests.cs — keep that stub in step with Shiny.Maui.Controls.Analysis), the
              enrollment run, bitmap conversion and guide geometry. -->
         <Compile Include="../../src/Shiny.FaceIntelligence.Maui/FaceFrameObservation.cs" Link="Camera/FaceFrameObservation.cs" />
         <Compile Include="../../src/Shiny.FaceIntelligence.Maui/FaceRecognitionAnalyzer.cs" Link="Camera/FaceRecognitionAnalyzer.cs" />

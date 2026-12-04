@@ -1,7 +1,7 @@
 global using Microsoft.Maui.Controls;
 using Microsoft.Maui.Graphics;
 using Shiny.FaceIntelligence.Maui;
-using Shiny.Controls.Camera;
+using Shiny.Controls.Analysis;
 using SkiaSharp;
 using Xunit;
 
@@ -36,7 +36,7 @@ namespace Shiny.FaceIntelligence.Tests
             analyzer.FrameObserved += (_, e) => observations.Add(e);
             analyzer.FaceRecognized += (_, e) => recognized.Add(e);
             using var bitmap = new SKBitmap(32, 32); bitmap.Erase(SKColors.Gray);
-            var frame = new CameraFrame { Bitmap = bitmap };
+            var frame = new VideoFrame { Bitmap = bitmap };
             await analyzer.AnalyzeAsync(frame, CancellationToken.None);
             await intelligence.Entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
             detector.Count = 0;
@@ -57,10 +57,10 @@ namespace Shiny.FaceIntelligence.Tests
             var analyzer = new FaceRecognitionAnalyzer(new Intelligence(), new Detector { Count = 2 });
             var observed = new List<FaceFrameObservation>(); analyzer.FrameObserved += (_, e) => observed.Add(e);
             using var bitmap = new SKBitmap(32, 32);
-            await analyzer.AnalyzeAsync(new CameraFrame { Bitmap = bitmap }, CancellationToken.None);
+            await analyzer.AnalyzeAsync(new VideoFrame { Bitmap = bitmap }, CancellationToken.None);
             // A bystander must not turn "a face" into "no face": the count is reported, the face is still tracked.
             Assert.Equal(2, observed[0].FaceCount); Assert.NotNull(observed[0].Bounds); Assert.NotNull(analyzer.LastFace);
-            await analyzer.AnalyzeAsync(new CameraFrame(), CancellationToken.None);
+            await analyzer.AnalyzeAsync(new VideoFrame(), CancellationToken.None);
             Assert.NotNull(observed[1].Error); Assert.Null(analyzer.LastFace);
             Assert.True(observed[1].Stamp.FrameId > observed[0].Stamp.FrameId);
         }
@@ -72,7 +72,7 @@ namespace Shiny.FaceIntelligence.Tests
             var analyzer = new FaceRecognitionAnalyzer(intelligence, new Detector()) { StabilityFrames = 1 };
             var observed = new List<FaceFrameObservation>(); analyzer.FrameObserved += (_, e) => observed.Add(e);
             using var dark = new SKBitmap(32, 32); dark.Erase(SKColors.Black);
-            await analyzer.AnalyzeAsync(new CameraFrame { Bitmap = dark }, CancellationToken.None);
+            await analyzer.AnalyzeAsync(new VideoFrame { Bitmap = dark }, CancellationToken.None);
             Assert.Equal(FaceFrameQuality.TooDark, observed[0].Quality);
             // FaceRecognized must fire for every attempt — a dim room can't silently stop recognition.
             await intelligence.Entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
@@ -85,7 +85,7 @@ namespace Shiny.FaceIntelligence.Tests
             var analyzer = new FaceRecognitionAnalyzer(intelligence, new Detector()) { StabilityFrames = 1 };
             AnalyzedFace? seen = null; analyzer.FaceDetected += (_, f) => seen = f;
             using var bitmap = new SKBitmap(32, 32); bitmap.Erase(SKColors.Gray);
-            await analyzer.AnalyzeAsync(new CameraFrame { Bitmap = bitmap }, CancellationToken.None);
+            await analyzer.AnalyzeAsync(new VideoFrame { Bitmap = bitmap }, CancellationToken.None);
             Assert.NotNull(seen);
             await intelligence.Entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
         }
@@ -100,16 +100,21 @@ namespace Microsoft.Maui.Controls
         public static BindableProperty Create(string name, Type type, Type owner) => new();
     }
 }
-namespace Shiny.Controls.Camera
+namespace Shiny.Controls.Analysis
 {
-    public record OverlayBox(RectF Bounds, Color? Color, string Text, Color? CaptionColor);
+    public record OverlayBox(RectF Rect, Color? StrokeColor = null, string? Text = null, Color? TextColor = null);
+}
+namespace Shiny.Maui.Controls.Analysis
+{
+    using Shiny.Controls.Analysis;
+
     public abstract class FrameAnalyzer
     {
         readonly Dictionary<Microsoft.Maui.Controls.BindableProperty, object?> values = [];
         public bool IsEnabled { get; set; } = true;
         public bool ShowBoundingBox { get; set; }
         public abstract string Id { get; }
-        public abstract ValueTask<IReadOnlyList<OverlayBox>?> AnalyzeAsync(CameraFrame frame, CancellationToken ct);
+        public abstract ValueTask<IReadOnlyList<OverlayBox>?> AnalyzeAsync(VideoFrame frame, CancellationToken ct);
         protected void Raise(Action action) => action();
         protected bool InScanWindow(RectF bounds) => true;
         protected object? GetValue(Microsoft.Maui.Controls.BindableProperty property) => values.GetValueOrDefault(property);

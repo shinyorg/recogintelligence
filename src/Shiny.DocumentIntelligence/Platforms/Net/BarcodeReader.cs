@@ -1,6 +1,6 @@
 namespace Shiny.DocumentIntelligence;
 
-/// <summary>No-op barcode reader for platforms without a native decoder (bare net10.0, Windows).</summary>
+/// <summary>No-op barcode reader for platforms without a native decoder (bare net11.0, Windows).</summary>
 public class BarcodeReader : IBarcodeReader
 {
     public bool IsSupported => false;

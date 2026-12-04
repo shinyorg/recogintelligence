@@ -11,7 +11,7 @@ namespace Shiny.DocumentIntelligence;
 /// <item>Android — ML Kit <c>GmsDocumentScanning</c> (edge detect, crop, enhance; can also emit a PDF).</item>
 /// <item>macOS (AppKit) — no first-party document camera, so the user picks image(s) and Vision
 /// <c>VNDetectDocumentSegmentationRequest</c> + Core Image perspective correction deskews them.</item>
-/// <item>Everything else (bare net10.0, Windows) — unsupported; <see cref="ScanAsync"/> throws.</item>
+/// <item>Everything else (bare net11.0, Windows) — unsupported; <see cref="ScanAsync"/> throws.</item>
 /// </list>
 /// </remarks>
 public interface IDocumentScanner
